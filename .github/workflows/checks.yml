@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Allowlist and understanding oracles
+        run: pytest tests -q
+
+  xiaohongshu-unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workflows/xiaohongshu-skills
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install pytest 'requests>=2.28' 'websockets>=12'
+      - name: Unit tests and title doctests
+        run: pytest -q
